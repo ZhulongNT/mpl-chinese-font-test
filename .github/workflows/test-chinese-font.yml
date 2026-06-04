@@ -1,0 +1,68 @@
+name: Test Chinese Font in Matplotlib/Seaborn
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        python-version: ['3.14']
+        notebook:
+          - method1_rcParams.ipynb
+          - method2_matplotlibrc.ipynb
+          - method3_font_properties.ipynb
+          - method4_addfont.ipynb
+          - method5_system_fonts.ipynb
+          - method6_noto_sans.ipynb
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+
+    - name: Set up Python ${{ matrix.python-version }}
+      uses: actions/setup-python@v5
+      with:
+        python-version: ${{ matrix.python-version }}
+        allow-prereleases: true
+
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install matplotlib seaborn jupyter nbconvert ipykernel playwright
+        python -m playwright install chromium
+
+    - name: Install Chinese fonts (Linux)
+      if: runner.os == 'Linux'
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y fonts-noto-cjk fonts-wqy-microhei fonts-wqy-zenhei
+
+    - name: Install Chinese fonts (macOS)
+      if: runner.os == 'macOS'
+      run: |
+        brew install --cask font-noto-sans-cjk-sc
+        brew install --cask font-noto-sans-cjk-tc
+
+    - name: Run notebook and convert to webpdf
+      run: |
+        jupyter nbconvert --to notebook --execute notebooks/${{ matrix.notebook }} --output executed_${{ matrix.notebook }}
+        jupyter nbconvert --to webpdf notebooks/executed_${{ matrix.notebook }}
+
+    - name: Upload PDF as artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: ${{ matrix.os }}-${{ matrix.notebook }}-pdf
+        path: notebooks/executed_${{ matrix.notebook }}.pdf
+
+    - name: Upload PNG images as artifacts
+      uses: actions/upload-artifact@v4
+      with:
+        name: ${{ matrix.os }}-${{ matrix.notebook }}-png
+        path: |
+          notebooks/method*.png

@@ -1,0 +1,6 @@
+matplotlib
+seaborn
+jupyter
+nbconvert
+playwright
+ipykernel
