@@ -34,8 +34,7 @@ jobs:
     - name: Install dependencies
       run: |
         python -m pip install --upgrade pip
-        pip install matplotlib seaborn jupyter nbconvert ipykernel playwright
-        python -m playwright install chromium
+        pip install matplotlib seaborn jupyter nbconvert ipykernel
 
     - name: Install Chinese fonts (Linux)
       if: runner.os == 'Linux'
@@ -49,16 +48,16 @@ jobs:
         brew install --cask font-noto-sans-cjk-sc
         brew install --cask font-noto-sans-cjk-tc
 
-    - name: Run notebook and convert to webpdf
+    - name: Run notebook and convert to HTML
       run: |
         jupyter nbconvert --to notebook --execute notebooks/${{ matrix.notebook }} --output executed_${{ matrix.notebook }}
-        jupyter nbconvert --to webpdf notebooks/executed_${{ matrix.notebook }}
+        jupyter nbconvert --to html notebooks/executed_${{ matrix.notebook }}
 
-    - name: Upload PDF as artifact
+    - name: Upload HTML as artifact
       uses: actions/upload-artifact@v4
       with:
-        name: ${{ matrix.os }}-${{ matrix.notebook }}-pdf
-        path: notebooks/executed_${{ matrix.notebook }}.pdf
+        name: ${{ matrix.os }}-${{ matrix.notebook }}-html
+        path: notebooks/executed_${{ matrix.notebook }}.html
 
     - name: Upload PNG images as artifacts
       uses: actions/upload-artifact@v4

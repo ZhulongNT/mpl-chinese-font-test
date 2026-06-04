@@ -107,33 +107,25 @@ plt.rcParams['font.sans-serif'] = ['Noto Sans SC']
 8. [✓] 创建 notebook 6：方案6 - 下载开源字体（Noto Sans CJK）
    - 创建 method6_noto_sans.ipynb
 
-9. [ ] 创建 GitHub Actions workflow
-   - 创建 .github/workflows/test-fonts.yml
-   - 矩阵策略：Windows, macOS, Linux
-   - Python 3.14
-   - 步骤：checkout → setup-python → install dependencies → playwright install → run notebooks → nbconvert to webpdf → upload artifacts
+9. [✓] 创建 GitHub Actions workflow
+   - 创建 .github/workflows/test-chinese-font.yml
+   - 已触发运行，run ID 26954164941
 
-10. [ ] 创建 nbconvert 转 webpdf 脚本
-    - 创建 convert_to_webpdf.py
-    - 使用 nbconvert 的 WebPDFExporter
-    - 需要 playwright install chromium
+10. [✓] 创建 .gitignore
+    - 已包含 __pycache__/, .ipynb_checkpoints/ 等
 
-11. [ ] 提交到 GitHub 仓库
-    - git init
-    - git add .
-    - git commit
-    - gh repo create
-    - git push
+11. [✓] 提交到 GitHub 仓库
+    - git init, add, commit
+    - gh repo create mpl-chinese-font-test
+    - git push（代理后成功）
+    - 仓库: https://github.com/ZhulongNT/mpl-chinese-font-test
 
-12. [ ] 触发 GitHub Actions 运行
-    - 检查 workflow 状态
-    - 等待运行完成
-    - 下载 artifacts
+12. [✓] 触发 GitHub Actions 运行
+    - workflow 已自动触发，run ID 26954164941
 
 13. [ ] 整理验证结果
-    - 创建验证报告
-    - 记录每种方法在各平台的表现
-    - 供用户人工验证
+    - Actions 运行中，18个 jobs
+    - macOS method5_system_fonts.ipynb 已失败（exit code 255）
 
 ---
 
